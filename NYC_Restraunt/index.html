@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYC Restaurant Health Inspections - Upper East Side</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Leaflet MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>NYC Restaurant Health Inspections</h1>
+            <p>Upper East Side Manhattan - Interactive Map</p>
+        </header>
+
+        <!-- Search and Filter Section -->
+        <div class="controls">
+            <div class="search-section">
+                <input type="text" id="restaurantSearch" placeholder="Search restaurants by name...">
+                <select id="cuisineFilter">
+                    <option value="">All Cuisines</option>
+                </select>
+                <button id="searchBtn">Search</button>
+                <button id="clearBtn">Clear</button>
+            </div>
+            
+            <!-- Grade Legend -->
+            <div class="legend">
+                <h3>Inspection Grades:</h3>
+                <div class="grade-items">
+                    <div class="grade-item">
+                        <span class="marker-sample grade-a"></span>
+                        <span>Grade A (Excellent)</span>
+                    </div>
+                    <div class="grade-item">
+                        <span class="marker-sample grade-b"></span>
+                        <span>Grade B (Good)</span>
+                    </div>
+                    <div class="grade-item">
+                        <span class="marker-sample grade-c"></span>
+                        <span>Grade C (Fair)</span>
+                    </div>
+                    <div class="grade-item">
+                        <span class="marker-sample no-grade"></span>
+                        <span>No Grade/Pending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Container -->
+        <div id="map"></div>
+
+        <!-- Loading indicator -->
+        <div id="loading" class="loading hidden">
+            <p>Loading restaurant data...</p>
+        </div>
+
+        <!-- Restaurant Details Modal -->
+        <div id="restaurantModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="restaurantDetails">
+                    <!-- Restaurant details will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Leaflet MarkerCluster JavaScript -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="api.js"></script>
+    <script src="map.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
